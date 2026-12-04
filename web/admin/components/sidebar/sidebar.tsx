@@ -5,6 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight, PanelLeft } from "lucide-react";
 import { NAV_SECTIONS, type NavLink } from "./nav-config";
+import { LogoMark, LogoWordmark } from "./logo";
+import { LogoutButton } from "./logout-button";
+import { ThemeToggle } from "./theme-toggle";
 
 function cx(...classes: (string | false | null | undefined)[]) {
     return classes.filter(Boolean).join(" ");
@@ -154,26 +157,17 @@ export function SidebarView({ pathname }: { pathname: string | null }) {
                 collapsed ? "w-14 px-2" : "w-64 px-3",
             )}
         >
-            <div
+            <Link
+                href="/"
+                aria-label="Haema home"
                 className={cx(
-                    "flex cursor-pointer",
-                    collapsed ? "justify-center" : "px-1",
+                    "flex h-10 items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+                    collapsed ? "justify-center" : "px-2",
                 )}
             >
-                <button
-                    type="button"
-                    onClick={() => setCollapsed((c) => !c)}
-                    aria-label={
-                        collapsed
-                            ? "Show sidebar labels"
-                            : "Hide sidebar labels"
-                    }
-                    aria-pressed={collapsed}
-                    className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60"
-                >
-                    <PanelLeft className="size-[19px]" strokeWidth={1.75} />
-                </button>
-            </div>
+                {/* Collapsed: the filled mark. Open: the wordmark on its own. */}
+                {collapsed ? <LogoMark /> : <LogoWordmark />}
+            </Link>
 
             <nav
                 aria-label="Main"
@@ -219,6 +213,30 @@ export function SidebarView({ pathname }: { pathname: string | null }) {
                     </section>
                 ))}
             </nav>
+
+            <div
+                className={cx(
+                    "mt-2 flex items-center gap-1 border-t border-sidebar-foreground/10 pt-2",
+                    // Collapsed, the rail is too narrow for two buttons side by side.
+                    collapsed ? "flex-col" : "px-1",
+                )}
+            >
+                <button
+                    type="button"
+                    onClick={() => setCollapsed((c) => !c)}
+                    aria-label={
+                        collapsed
+                            ? "Show sidebar labels"
+                            : "Hide sidebar labels"
+                    }
+                    aria-pressed={collapsed}
+                    className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60"
+                >
+                    <PanelLeft className="size-[19px]" strokeWidth={1.75} />
+                </button>
+                <ThemeToggle className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60" />
+                <LogoutButton className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60" />
+            </div>
         </aside>
     );
 }

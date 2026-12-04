@@ -10,8 +10,9 @@
   --foreground: #1c1c1e;
   --primary: #e05a5a; /* soft red */
   --primary-foreground: #fafafa;
-  --sidebar: #1c1c1e;
-  --sidebar-foreground: #fafafa; /* the sidebar stays dark in both themes */
+  --sidebar: #fafafa;
+  --sidebar-foreground: #1c1c1e; /* the sidebar matches the page theme */
+  color-scheme: light;
 }
 
 @theme inline {
@@ -25,14 +26,56 @@
   --font-mono: var(--font-system-mono);
 }
 
+/*
+ * Theme: follows the system until the user picks one with the sidebar toggle, which sets
+ * data-theme="light" or "dark" on <html> (applied before paint by the script in layout.tsx).
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1c1c1e;
+  --foreground: #fafafa;
+  --primary: #f07575; /* soft red, lifted for the dark background */
+  --primary-foreground: #1c1c1e;
+  --sidebar: #1c1c1e;
+  --sidebar-foreground: #fafafa;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --background: #1c1c1e;
     --foreground: #fafafa;
     --primary: #f07575; /* soft red, lifted for the dark background */
     --primary-foreground: #1c1c1e;
     --sidebar: #1c1c1e;
     --sidebar-foreground: #fafafa;
+  }
+}
+
+/*
+ * Theme switches fade over 0.25s. ThemeToggle adds this class for the length of the fade
+ * only, so it never slows down hovers or other transitions.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-property: background-color, border-color, color, fill, stroke, text-decoration-color !important;
+    transition-duration: 0.25s !important;
+    transition-timing-function: ease !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* `dark:` utilities follow the same rule: a saved choice first, otherwise the system. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
   }
 }
 
