@@ -3,6 +3,7 @@ import {
     PageOutline,
     type OutlineGroup,
 } from "@/components/page-outline/page-outline";
+import { PageLayout } from "@/components/page-layout/page-layout";
 
 export type DocSection = {
     /** Anchor id, used in the URL (e.g. /terms#accounts). */
@@ -48,61 +49,44 @@ export function DocPage({
     sections: DocSection[];
 }) {
     return (
-        <div className="flex flex-1">
-            <PageOutline title={title} groups={toOutline(sections)} />
-            <main
-                id="main"
-                className="min-w-0 flex-1 py-10 sm:px-4 lg:px-16 lg:py-14"
-            >
-                {/* ~70 characters a line: comfortable reading length. */}
-                <article className="mx-auto max-w-6xl">
-                    <header className="pb-2">
-                        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-                            {title}
-                        </h1>
-                        {updated && (
-                            <p className="mt-3 text-sm text-foreground/55">
-                                Last updated {updated}
-                            </p>
-                        )}
-                        {intro && (
-                            <div className="mt-5 text-[17px] leading-7 text-foreground/75">
-                                {intro}
-                            </div>
-                        )}
-                    </header>
-                    {sections.map((s, i) => {
-                        const startsGroup =
-                            !!s.group && s.group !== sections[i - 1]?.group;
-                        const Heading = s.group ? "h3" : "h2";
-                        return (
-                            <section
-                                key={s.id}
-                                id={s.id}
-                                className={sectionScroll}
+        <PageLayout
+            title={title}
+            meta={updated && `Last updated ${updated}`}
+            description={intro}
+            aside={<PageOutline title={title} groups={toOutline(sections)} />}
+        >
+            <article>
+                {sections.map((s, i) => {
+                    const startsGroup =
+                        !!s.group && s.group !== sections[i - 1]?.group;
+                    const Heading = s.group ? "h3" : "h2";
+                    return (
+                        <section
+                            key={s.id}
+                            id={s.id}
+                            className={sectionScroll}
+                        >
+                            {startsGroup && (
+                                <h2 className="mt-12 border-t border-foreground/10 pt-10 text-2xl font-semibold tracking-tight text-primary">
+                                    {s.group}
+                                </h2>
+                            )}
+                            <Heading
+                                className={
+                                    s.group
+                                        ? "pt-7 text-lg font-semibold tracking-tight"
+                                        : "pt-10 text-xl font-semibold tracking-tight"
+                                }
                             >
-                                {startsGroup && (
-                                    <h2 className="mt-12 border-t border-foreground/10 pt-10 text-2xl font-semibold tracking-tight text-primary">
-                                        {s.group}
-                                    </h2>
-                                )}
-                                <Heading
-                                    className={
-                                        s.group
-                                            ? "pt-7 text-lg font-semibold tracking-tight"
-                                            : "pt-10 text-xl font-semibold tracking-tight"
-                                    }
-                                >
-                                    {s.title}
-                                </Heading>
-                                <div className="doc-prose mt-2">
-                                    {s.content}
-                                </div>
-                            </section>
-                        );
-                    })}
-                </article>
-            </main>
-        </div>
+                                {s.title}
+                            </Heading>
+                            <div className="doc-prose mt-2">
+                                {s.content}
+                            </div>
+                        </section>
+                    );
+                })}
+            </article>
+        </PageLayout>
     );
 }
