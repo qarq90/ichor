@@ -5,6 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight, PanelLeft } from "lucide-react";
 import { NAV_SECTIONS, type NavLink } from "./nav-config";
+import { LogoMark, LogoWordmark } from "./logo";
+import { LogoutButton } from "./logout-button";
+import { ThemeToggle } from "./theme-toggle";
 
 function cx(...classes: (string | false | null | undefined)[]) {
     return classes.filter(Boolean).join(" ");
@@ -21,9 +24,7 @@ const rowBase =
     "flex h-8 min-w-0 items-center gap-2.5 rounded-lg text-[15px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/60";
 
 function rowState(active: boolean) {
-    return active
-        ? "bg-sidebar-foreground/10 font-medium"
-        : "hover:bg-sidebar-foreground/5";
+    return active ? "bg-foreground/10 font-medium" : "hover:bg-foreground/5";
 }
 
 function ItemLink({
@@ -150,30 +151,21 @@ export function SidebarView({ pathname }: { pathname: string | null }) {
         <aside
             aria-label="Sidebar"
             className={cx(
-                "sticky top-0 flex h-dvh shrink-0 flex-col bg-sidebar text-sidebar-foreground py-3 transition-[width] duration-200 border-neutral-700 border-r-2",
+                "sticky top-0 flex h-dvh shrink-0 flex-col bg-sidebar text-sidebar-foreground py-3 transition-[width] duration-200 border-foreground/10 border-r",
                 collapsed ? "w-14 px-2" : "w-64 px-3",
             )}
         >
-            <div
+            <Link
+                href="/"
+                aria-label="Haema home"
                 className={cx(
-                    "flex cursor-pointer",
-                    collapsed ? "justify-center" : "px-1",
+                    "flex h-10 items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+                    collapsed ? "justify-center" : "px-2",
                 )}
             >
-                <button
-                    type="button"
-                    onClick={() => setCollapsed((c) => !c)}
-                    aria-label={
-                        collapsed
-                            ? "Show sidebar labels"
-                            : "Hide sidebar labels"
-                    }
-                    aria-pressed={collapsed}
-                    className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60"
-                >
-                    <PanelLeft className="size-[19px]" strokeWidth={1.75} />
-                </button>
-            </div>
+                {/* Collapsed: the filled mark. Open: the wordmark on its own. */}
+                {collapsed ? <LogoMark /> : <LogoWordmark />}
+            </Link>
 
             <nav
                 aria-label="Main"
@@ -219,6 +211,30 @@ export function SidebarView({ pathname }: { pathname: string | null }) {
                     </section>
                 ))}
             </nav>
+
+            <div
+                className={cx(
+                    "mt-2 flex items-center gap-1",
+                    // Collapsed, the rail is too narrow for two buttons side by side.
+                    collapsed ? "flex-col" : "px-1",
+                )}
+            >
+                <button
+                    type="button"
+                    onClick={() => setCollapsed((c) => !c)}
+                    aria-label={
+                        collapsed
+                            ? "Show sidebar labels"
+                            : "Hide sidebar labels"
+                    }
+                    aria-pressed={collapsed}
+                    className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60"
+                >
+                    <PanelLeft className="size-[19px]" strokeWidth={1.75} />
+                </button>
+                <ThemeToggle className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60" />
+                <LogoutButton className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60" />
+            </div>
         </aside>
     );
 }

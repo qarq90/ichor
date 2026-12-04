@@ -2,94 +2,146 @@
 
 /* Light theme: the dark theme's colours swapped. */
 :root {
-  /* San Francisco: Apple licenses it only as a system font, so we use the system stack.
+    /* San Francisco: Apple licenses it only as a system font, so we use the system stack.
      Apple devices get SF; other platforms fall back to their own system UI font. */
-  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-system-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --background: #fafafa;
-  --foreground: #1c1c1e;
-  --primary: #e05a5a; /* soft red */
-  --primary-foreground: #fafafa;
-  --sidebar: #1c1c1e;
-  --sidebar-foreground: #fafafa; /* the sidebar stays dark in both themes */
+    --font-system:
+        -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+        system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-system-mono:
+        ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+        "Liberation Mono", monospace;
+    --background: #fafafa;
+    --foreground: #1c1c1e;
+    --primary: #e05a5a; /* soft red */
+    --primary-foreground: #fafafa;
+    --sidebar: #fafafa;
+    --sidebar-foreground: #1c1c1e; /* the sidebar matches the page theme */
+    color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --font-sans: var(--font-system);
-  --font-mono: var(--font-system-mono);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --font-sans: var(--font-system);
+    --font-mono: var(--font-system-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+/*
+ * Theme: follows the system until the user picks one with the sidebar toggle, which sets
+ * data-theme="light" or "dark" on <html> (applied before paint by the script in layout.tsx).
+ */
+:root[data-theme="dark"] {
+    color-scheme: dark;
     --background: #1c1c1e;
     --foreground: #fafafa;
     --primary: #f07575; /* soft red, lifted for the dark background */
     --primary-foreground: #1c1c1e;
     --sidebar: #1c1c1e;
     --sidebar-foreground: #fafafa;
-  }
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --background: #1c1c1e;
+        --foreground: #fafafa;
+        --primary: #f07575; /* soft red, lifted for the dark background */
+        --primary-foreground: #1c1c1e;
+        --sidebar: #1c1c1e;
+        --sidebar-foreground: #fafafa;
+    }
+}
+
+/*
+ * Theme switches fade over 0.25s. ThemeToggle adds this class for the length of the fade
+ * only, so it never slows down hovers or other transitions.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    html.theme-transition,
+    html.theme-transition *,
+    html.theme-transition *::before,
+    html.theme-transition *::after {
+        transition-property:
+            background-color, border-color, color, fill, stroke,
+            text-decoration-color !important;
+        transition-duration: 0.25s !important;
+        transition-timing-function: ease !important;
+        transition-delay: 0s !important;
+    }
+}
+
+/* `dark:` utilities follow the same rule: a saved choice first, otherwise the system. */
+@custom-variant dark {
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+        @slot;
+    }
+    @media (prefers-color-scheme: dark) {
+        &:where(
+            :root:not([data-theme="light"]),
+            :root:not([data-theme="light"]) *
+        ) {
+            @slot;
+        }
+    }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-system);
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-system);
 }
 
 /* Jumping to a section from the page outline scrolls smoothly, unless motion is reduced. */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 /* Body text of long-form pages (terms, privacy, FAQ, about). */
 .doc-prose {
-  font-size: 15px;
-  line-height: 1.75;
-  color: color-mix(in srgb, var(--foreground) 80%, transparent);
+    font-size: 15px;
+    line-height: 1.75;
+    color: color-mix(in srgb, var(--foreground) 80%, transparent);
 }
 .doc-prose > * + * {
-  margin-top: 0.75rem;
+    margin-top: 0.75rem;
 }
 .doc-prose ul {
-  list-style: disc;
-  padding-left: 1.25rem;
+    list-style: disc;
+    padding-left: 1.25rem;
 }
 .doc-prose li + li {
-  margin-top: 0.25rem;
+    margin-top: 0.25rem;
 }
 .doc-prose strong {
-  font-weight: 600;
-  color: var(--foreground);
+    font-weight: 600;
+    color: var(--foreground);
 }
 .doc-prose a {
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 .doc-prose h4 {
-  margin-top: 1.25rem;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--foreground);
+    margin-top: 1.25rem;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--foreground);
 }
 .doc-prose ol {
-  list-style: decimal;
-  padding-left: 1.25rem;
+    list-style: decimal;
+    padding-left: 1.25rem;
 }
 .doc-prose dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.375rem 1rem;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.375rem 1rem;
 }
 .doc-prose dt {
-  font-weight: 600;
-  color: var(--foreground);
+    font-weight: 600;
+    color: var(--foreground);
 }

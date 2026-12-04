@@ -93,7 +93,7 @@ export const NAV_SECTIONS: NavSection[] = [
             },
             { label: "Drop Trace", href: "/trace", icon: Route },
             {
-                label: "Rare Blood Network",
+                label: "Rare Blood Types",
                 href: "/rare-network",
                 icon: Gem,
             },
@@ -107,14 +107,14 @@ export const NAV_SECTIONS: NavSection[] = [
             { label: "Settings", href: "/settings", icon: Settings },
         ],
     },
-    {
-        title: "About",
-        items: [
-            { label: "About Haema", href: "/about", icon: Info },
-            { label: "FAQ", href: "/faq", icon: CircleHelp },
-            { label: "Contact", href: "/contact", icon: Mail },
-            { label: "Privacy", href: "/privacy", icon: Lock },
-            { label: "Terms", href: "/terms", icon: FileText },
-        ],
-    },
+    // {
+    //     title: "About",
+    //     items: [
+    //         { label: "About Haema", href: "/about", icon: Info },
+    //         { label: "FAQ", href: "/faq", icon: CircleHelp },
+    //         { label: "Contact", href: "/contact", icon: Mail },
+    //         { label: "Privacy", href: "/privacy", icon: Lock },
+    //         { label: "Terms", href: "/terms", icon: FileText },
+    //     ],
+    // },
 ];
