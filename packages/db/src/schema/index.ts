@@ -1,8 +1,2 @@
-export * from "./enums";
-export * from "./users";
-export * from "./requests";
-export * from "./blood-banks";
-export * from "./appointments";
-export * from "./notifications";
-export * from "./donations";
-export * from "./audit";
+// Drizzle tables go here, one file per domain, re-exported from this file.
+export {};

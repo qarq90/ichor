@@ -5,34 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=.env src/index.ts",
-    "build": "tsup src/index.ts --format esm --target node20 --clean --noExternal @haema/shared --noExternal @haema/db",
-    "start": "node --env-file-if-exists=.env dist/index.js",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "start": "tsx --env-file-if-exists=.env src/index.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1179.0",
-    "@clerk/express": "^2.1.99",
-    "@haema/db": "workspace:*",
-    "@haema/shared": "workspace:*",
-    "cors": "^2.8.5",
-    "date-fns": "^4.4.0",
-    "drizzle-orm": "^0.44.7",
-    "express": "^5.1.0",
-    "express-rate-limit": "^7.5.0",
-    "helmet": "^8.1.0",
-    "socket.io": "^4.8.0",
-    "zod": "^4.1.0"
+    "express": "^5.1.0"
   },
   "devDependencies": {
-    "@types/cors": "^2.8.17",
     "@types/express": "^5.0.0",
     "@types/node": "^22.0.0",
-    "@types/supertest": "^6.0.0",
-    "supertest": "^7.1.0",
-    "tsup": "^8.5.0",
     "tsx": "^4.20.0",
-    "typescript": "^5.8.0",
-    "vitest": "^3.2.0"
+    "typescript": "^5.8.0"
   }
 }

@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Shared package ships TS source; Next must compile it.
-  transpilePackages: ["@haema/shared"],
+  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

@@ -1,13 +1,12 @@
-import { createServer } from "node:http";
-import { env } from "./env";
-import { createApp } from "./app";
-import { createSocketServer } from "./sockets";
-import { startExpirySweep } from "./jobs/expiry-sweep";
+import express from "express";
 
-const httpServer = createServer(createApp());
-createSocketServer(httpServer);
-startExpirySweep();
+const app = express();
+const port = Number(process.env.PORT ?? 4000);
 
-httpServer.listen(env.PORT, () => {
-  console.log(`API + sockets listening on :${env.PORT}`);
+app.get("/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
+
+app.listen(port, () => {
+  console.log(`Server listening on http://localhost:${port}`);
 });
