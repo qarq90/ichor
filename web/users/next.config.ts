@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+      // `?raw` SVGs load as their markup, for <Illustration> to draw inline.
+      "*.svg": { condition: { query: "?raw" }, type: "text" },
     },
   },
 };
