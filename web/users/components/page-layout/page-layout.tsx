@@ -21,8 +21,13 @@ export function PageLayout({
     children?: ReactNode;
 }) {
     return (
-        <main id="main" className="min-w-0 flex-1 px-5 py-12 sm:px-10 lg:px-14 lg:py-20">
-            <div className="mx-auto md:mx-16 lg:mx-16 max-w-6xl">
+        // With the sidebar collapsed there's more room, so from 1280px up the whole side gutter (padding
+        // and margin) grows 150%: padding 3.5rem → 8.75rem, margin 4rem → 10rem. Narrower screens keep theirs.
+        <main
+            id="main"
+            className="min-w-0 flex-1 px-5 py-12 transition-[padding] duration-200 sm:px-10 lg:px-14 lg:py-20 xl:[body:has(aside[data-collapsed])_&]:px-[8.75rem]"
+        >
+            <div className="mx-auto max-w-6xl transition-[margin] duration-200 md:mx-16 xl:[body:has(aside[data-collapsed])_&]:mx-[10rem]">
                 <header className="max-w-6xl">
                     <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">{title}</h1>
                     {meta && <p className="mt-3 text-sm text-foreground/55">{meta}</p>}

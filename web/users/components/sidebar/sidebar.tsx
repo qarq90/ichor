@@ -150,6 +150,8 @@ export function SidebarView({ pathname }: { pathname: string | null }) {
     return (
         <aside
             aria-label="Sidebar"
+            // PageLayout reads this to give pages wider margins while the sidebar is narrow.
+            data-collapsed={collapsed || undefined}
             className={cx(
                 "sticky top-0 flex h-dvh shrink-0 flex-col bg-sidebar text-sidebar-foreground py-3 transition-[width] duration-200 border-foreground/10 border-r",
                 collapsed ? "w-14 px-2" : "w-64 px-3",
