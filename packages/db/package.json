@@ -14,7 +14,8 @@
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0",
-    "drizzle-orm": "^0.44.0"
+    "drizzle-orm": "^0.44.0",
+    "@haema/shared": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

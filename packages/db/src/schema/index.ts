@@ -1,2 +1,16 @@
-// Drizzle tables go here, one file per domain, re-exported from this file.
-export {};
+// Drizzle tables, one file per domain (CLAUDE.md §6).
+export * from "./enums";
+export * from "./users";
+export * from "./banks";
+export * from "./donations";
+export * from "./inventory";
+export * from "./requests";
+export * from "./camps";
+export * from "./appointments";
+export * from "./doctors";
+export * from "./notifications";
+export * from "./blog";
+export * from "./quest";
+export * from "./rare";
+export * from "./audit";
+export * from "./relations";
