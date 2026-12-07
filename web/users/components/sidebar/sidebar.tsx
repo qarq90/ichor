@@ -22,10 +22,10 @@ function isWithin(pathname: string | null, href: string) {
 }
 
 const rowBase =
-    "flex h-8 min-w-0 items-center gap-2.5 rounded-lg text-[15px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/60";
+    "flex h-8 min-w-0 items-center gap-2.5 rounded-lg text-[15px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/60 text-foreground/70 hover:bg-accent hover:text-foreground";
 
 function rowState(active: boolean) {
-    return active ? "bg-foreground/10 font-medium" : "hover:bg-foreground/5";
+    return active && "bg-primary/10 text-primary";
 }
 
 function ItemLink({
@@ -54,7 +54,7 @@ function ItemLink({
             )}
         >
             <Icon
-                className="size-[18px] shrink-0 text-primary"
+                className="size-[18px] shrink-0"
                 strokeWidth={1.75}
                 aria-hidden="true"
             />
@@ -120,7 +120,6 @@ function NavItem({
                                     href={child.href}
                                     aria-current={active ? "page" : undefined}
                                     className={cx(
-                                        // pl-9 lines the text up with the parent's label.
                                         "flex h-7 flex-1 items-center rounded-lg pl-9 text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/60",
                                         active
                                             ? "bg-sidebar-foreground/10 font-medium"
@@ -229,12 +228,12 @@ export function SidebarView({ pathname }: { pathname: string | null }) {
                             : "Hide sidebar labels"
                     }
                     aria-pressed={collapsed}
-                    className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60"
+                    className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-foreground/70 hover:bg-accent hover:text-foreground outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60"
                 >
                     <PanelLeft className="size-[19px]" strokeWidth={1.75} />
                 </button>
-                <ThemeToggle className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60" />
-                <LogoutButton className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60" />
+                <ThemeToggle className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-foreground/70 hover:bg-accent hover:text-foreground outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60" />
+                <LogoutButton className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-foreground/70 hover:bg-accent hover:text-foreground outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60" />
             </div>
         </aside>
     );

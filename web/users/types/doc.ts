@@ -9,14 +9,3 @@ export type DocSection = {
     group?: string;
     content: ReactNode;
 };
-
-export type OutlineItem = {
-    id: string;
-    label: string;
-};
-
-export type OutlineGroup = {
-    /** Optional heading above a run of items (e.g. an FAQ category). */
-    title?: string;
-    items: OutlineItem[];
-};

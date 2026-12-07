@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { PageLayout } from "@/components/page-layout/page-layout";
+import { SettingsFrame } from "@/components/settings/settings-page";
 
 export const metadata: Metadata = {
     title: "Contact",
 };
 
 export default function ContactPage() {
-    return <PageLayout title="Contact" />;
+    return <SettingsFrame heading="Contact" />;
 }

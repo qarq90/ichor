@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Enter and exit animations used by the ShadCN dialogs, menus and selects. */
+@import "tw-animate-css";
 
 /* Light theme: the dark theme's colours swapped. */
 :root {
@@ -16,7 +18,29 @@
     --primary-foreground: #fafafa;
     --sidebar: #fafafa;
     --sidebar-foreground: #1c1c1e; /* the sidebar matches the page theme */
+    --surface: #ffffff; /* cards, menus and dialogs */
+    --destructive: #c62828;
+    /* How strongly borders and secondary text show. High contrast raises them. */
+    --border-mix: 12%;
+    --input-mix: 15%;
+    --muted-mix: 62%;
     color-scheme: light;
+
+    /* ShadCN's names, built from the colours above so every theme gets them for free. */
+    --card: var(--surface);
+    --card-foreground: var(--foreground);
+    --popover: var(--surface);
+    --popover-foreground: var(--foreground);
+    --muted: color-mix(in srgb, var(--foreground) 5%, var(--background));
+    --muted-foreground: color-mix(in srgb, var(--foreground) var(--muted-mix), var(--background));
+    --accent: color-mix(in srgb, var(--foreground) 6%, var(--background));
+    --accent-foreground: var(--foreground);
+    --secondary: color-mix(in srgb, var(--foreground) 7%, var(--background));
+    --secondary-foreground: var(--foreground);
+    --border: color-mix(in srgb, var(--foreground) var(--border-mix), var(--background));
+    --input: color-mix(in srgb, var(--foreground) var(--input-mix), var(--background));
+    --ring: var(--primary);
+    --radius: 0.75rem;
 }
 
 @theme inline {
@@ -26,13 +50,31 @@
     --color-primary-foreground: var(--primary-foreground);
     --color-sidebar: var(--sidebar);
     --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
     --font-sans: var(--font-system);
     --font-mono: var(--font-system-mono);
 }
 
 /*
- * Theme: follows the system until the user picks one with the sidebar toggle, which sets
- * data-theme="light" or "dark" on <html> (applied before paint by the script in layout.tsx).
+ * Theme: follows the system until the user picks one (sidebar toggle or Settings → Display),
+ * which sets data-theme on <html> (applied before paint by the script in layout.tsx).
  */
 :root[data-theme="dark"] {
     color-scheme: dark;
@@ -42,6 +84,8 @@
     --primary-foreground: #1c1c1e;
     --sidebar: #1c1c1e;
     --sidebar-foreground: #fafafa;
+    --surface: #232325;
+    --destructive: #ff6b6b;
 }
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -52,6 +96,55 @@
         --primary-foreground: #1c1c1e;
         --sidebar: #1c1c1e;
         --sidebar-foreground: #fafafa;
+        --surface: #232325;
+        --destructive: #ff6b6b;
+    }
+}
+
+/*
+ * High contrast: black on white (or white on black when the system is dark), text at least
+ * 7:1, stronger borders. Red stays for alerts and main actions only.
+ */
+:root[data-theme="contrast"] {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #000000;
+    --primary: #9f1d17;
+    --primary-foreground: #ffffff;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #000000;
+    --surface: #ffffff;
+    --destructive: #9f1d17;
+    --border-mix: 60%;
+    --input-mix: 75%;
+    --muted-mix: 82%;
+}
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="contrast"] {
+        color-scheme: dark;
+        --background: #000000;
+        --foreground: #ffffff;
+        --primary: #ff9a93;
+        --primary-foreground: #000000;
+        --sidebar: #000000;
+        --sidebar-foreground: #ffffff;
+        --surface: #000000;
+        --destructive: #ff9a93;
+    }
+}
+
+/* Text size (Settings → Display) scales the page content, but not the sidebar. */
+:root[data-text-size="112.5"] .app-content {
+    zoom: 1.125;
+}
+:root[data-text-size="125"] .app-content {
+    zoom: 1.25;
+}
+
+@layer base {
+    * {
+        border-color: var(--border);
+        outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
     }
 }
 

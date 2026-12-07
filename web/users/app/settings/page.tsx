@@ -1,21 +1,6 @@
-import type { Metadata } from "next";
-import { SignedInOnly } from "@/components/auth/signed-in-only";
-import { PageLayout } from "@/components/page-layout/page-layout";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-    title: "Settings",
-};
-
+/** Settings opens on its first section (spec §1.1). */
 export default function SettingsPage() {
-    return (
-        <SignedInOnly
-            prompt={{
-                returnTo: "/settings",
-                title: "Sign in to change your settings",
-                description: "Notifications, privacy and account settings are saved to your Haema account.",
-            }}
-        >
-            <PageLayout title="Settings" />
-        </SignedInOnly>
-    );
+    redirect("/settings/notifications");
 }
