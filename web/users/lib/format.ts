@@ -15,7 +15,8 @@ function parts(date: Date, options: Intl.DateTimeFormatOptions) {
 export function formatDate(date: Date, format: DisplaySettings["dateFormat"]): string {
     if (format === "d_mmm_yyyy") {
         const p = parts(date, { day: "2-digit", month: "short", year: "numeric" });
-        return `${p.day} ${p.month} ${p.year}`;
+        // Some browsers write "Sept"; every month here is three letters.
+        return `${p.day} ${p.month?.slice(0, 3)} ${p.year}`;
     }
     const p = parts(date, { day: "2-digit", month: "2-digit", year: "numeric" });
     return format === "iso" ? `${p.year}-${p.month}-${p.day}` : `${p.day}/${p.month}/${p.year}`;

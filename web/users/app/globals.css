@@ -149,21 +149,13 @@
 }
 
 /*
- * Theme switches fade over 0.25s. ThemeToggle adds this class for the length of the fade
- * only, so it never slows down hovers or other transitions.
+ * Theme switches cross-fade the whole page in one go over 0.25s (a view transition started
+ * in lib/display-preferences.ts), so every part of every page changes at the same pace.
  */
-@media (prefers-reduced-motion: no-preference) {
-    html.theme-transition,
-    html.theme-transition *,
-    html.theme-transition *::before,
-    html.theme-transition *::after {
-        transition-property:
-            background-color, border-color, color, fill, stroke,
-            text-decoration-color !important;
-        transition-duration: 0.25s !important;
-        transition-timing-function: ease !important;
-        transition-delay: 0s !important;
-    }
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.25s;
+    animation-timing-function: ease;
 }
 
 /* `dark:` utilities follow the same rule: a saved choice first, otherwise the system. */

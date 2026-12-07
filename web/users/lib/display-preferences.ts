@@ -12,9 +12,6 @@ export const DISPLAY_STORAGE_KEY = "haema-display";
 /** Fired on window whenever the saved settings change in this tab. */
 const CHANGE_EVENT = "haema-display-change";
 
-/** Matches the 0.25s fade in globals.css, plus a little slack. */
-const FADE_MS = 300;
-let fadeTimer: number | undefined;
 
 function safeGet(key: string): string | null {
     try {
@@ -55,16 +52,23 @@ export function applyDisplaySettings(settings: Pick<DisplaySettings, "theme" | "
     const root = document.documentElement;
     const theme = settings.theme === "system" ? undefined : settings.theme;
     const textSize = settings.textSize === "100" ? undefined : settings.textSize;
-    if (root.dataset.theme !== theme) {
-        // Fade the colours (see .theme-transition in globals.css), then drop the class.
-        root.classList.add("theme-transition");
-        window.clearTimeout(fadeTimer);
-        fadeTimer = window.setTimeout(() => root.classList.remove("theme-transition"), FADE_MS);
+    const apply = () => {
+        if (theme) root.dataset.theme = theme;
+        else delete root.dataset.theme;
+        if (textSize) root.dataset.textSize = textSize;
+        else delete root.dataset.textSize;
+    };
+
+    const themeChanges = root.dataset.theme !== theme;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (themeChanges && !reduceMotion && document.startViewTransition) {
+        // Cross-fade the whole page as one picture (timing in globals.css). Fading each
+        // element's colours instead ran unevenly: mixed and translucent colours blend in a
+        // different colour space from plain ones, and shadows and rings didn't fade at all.
+        document.startViewTransition(apply);
+    } else {
+        apply();
     }
-    if (theme) root.dataset.theme = theme;
-    else delete root.dataset.theme;
-    if (textSize) root.dataset.textSize = textSize;
-    else delete root.dataset.textSize;
 }
 
 /** Saves the settings, applies them and tells the rest of the page. */
