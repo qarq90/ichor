@@ -11,10 +11,10 @@ import {
     Field,
     FormError,
     SocialButtons,
-    type SocialStrategy,
     SubmitButton,
     TextButton,
 } from "./auth-ui";
+import type { SocialStrategy } from "@/types/auth";
 
 /** New accounts start here (NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL). */
 const ONBOARDING = "/onboarding";

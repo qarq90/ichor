@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import type { IllustrationName } from "@/components/illustration/illustration";
-import type { IllustrationSet } from "@/components/illustration/illustration-sets";
+import type { IllustrationName, IllustrationSet } from "@/types/illustration";
 import { EmptyState, EmptyStateAction } from "./empty-state";
 import { GoBackButton } from "./go-back-button";
 

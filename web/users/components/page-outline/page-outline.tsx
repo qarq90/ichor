@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { OutlineGroup } from "@/types/doc";
 
 // Upper limit on how long a clicked item holds the highlight (covers browsers without
 // the `scrollend` event).
@@ -9,17 +10,6 @@ const MAX_CLICK_LOCK_MS = 1500;
 // A section becomes "current" once its heading is this close to the top of the screen.
 // Jumps land 24px from the top (scroll-mt-6), comfortably inside this line.
 const READING_LINE_PX = 100;
-
-export type OutlineItem = {
-    id: string;
-    label: string;
-};
-
-export type OutlineGroup = {
-    /** Optional heading above a run of items (e.g. an FAQ category). */
-    title?: string;
-    items: OutlineItem[];
-};
 
 function cx(...classes: (string | false | null | undefined)[]) {
     return classes.filter(Boolean).join(" ");

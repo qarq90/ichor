@@ -11,10 +11,10 @@ import {
     Field,
     FormError,
     SocialButtons,
-    type SocialStrategy,
     SubmitButton,
     TextButton,
 } from "./auth-ui";
+import type { SocialStrategy } from "@/types/auth";
 
 /**
  * Haema's own sign-in form, driven by Clerk's `useSignIn()`. Email and password first;

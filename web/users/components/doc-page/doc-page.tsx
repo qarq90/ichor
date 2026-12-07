@@ -1,18 +1,7 @@
 import type { ReactNode } from "react";
-import {
-    PageOutline,
-    type OutlineGroup,
-} from "@/components/page-outline/page-outline";
+import { PageOutline } from "@/components/page-outline/page-outline";
 import { PageLayout } from "@/components/page-layout/page-layout";
-
-export type DocSection = {
-    /** Anchor id, used in the URL (e.g. /terms#accounts). */
-    id: string;
-    title: string;
-    /** Sections that share a group are listed under that heading (e.g. FAQ categories). */
-    group?: string;
-    content: ReactNode;
-};
+import type { DocSection, OutlineGroup } from "@/types/doc";
 
 function toOutline(sections: DocSection[]): OutlineGroup[] {
     const groups: OutlineGroup[] = [];

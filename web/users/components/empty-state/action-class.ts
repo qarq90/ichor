@@ -1,8 +1,8 @@
+import type { ActionVariant } from "@/types/ui";
+
 function cx(...classes: (string | false | null | undefined)[]) {
     return classes.filter(Boolean).join(" ");
 }
-
-export type ActionVariant = "primary" | "secondary" | "ghost";
 
 /** The pill style of an empty state's buttons and links: filled, outlined or plain. */
 export function actionClass(variant: ActionVariant = "primary") {

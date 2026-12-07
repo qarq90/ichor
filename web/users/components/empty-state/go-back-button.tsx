@@ -2,7 +2,8 @@
 
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { actionClass, type ActionVariant } from "./action-class";
+import { actionClass } from "./action-class";
+import type { ActionVariant } from "@/types/ui";
 
 /**
  * Goes back to the previous page, or home when there is none (e.g. the link was

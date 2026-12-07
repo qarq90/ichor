@@ -6,8 +6,8 @@ import { Droplet } from "lucide-react";
  */
 export function LogoMark() {
     return (
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Droplet className="size-[18px] fill-current" strokeWidth={1.75} aria-hidden="true" />
+        <span className="flex size-6 shrink-0 items-center justify-center rounded-lg text-foreground">
+            <Droplet className="size-12 outline-foreground" strokeWidth={1.75} aria-hidden="true" />
         </span>
     );
 }

@@ -1,15 +1,9 @@
 import { Suspense, type ReactNode } from "react";
 import { auth } from "@clerk/nextjs/server";
 import { SignInPrompt } from "@/components/empty-state/sign-in-prompt";
+import type { SignInPromptCopy } from "@/types/auth";
 
-type Prompt = {
-    /** This page's path, where the visitor lands after signing in. */
-    returnTo: string;
-    title: string;
-    description: string;
-};
-
-async function Gate({ prompt, children }: { prompt: Prompt; children: ReactNode }) {
+async function Gate({ prompt, children }: { prompt: SignInPromptCopy; children: ReactNode }) {
     const { userId } = await auth();
     if (userId) return children;
     return (
@@ -24,7 +18,7 @@ async function Gate({ prompt, children }: { prompt: Prompt; children: ReactNode 
  * "Go back", "Sign in" and "Create an account" instead of being redirected. Anything
  * private must be fetched inside `children`, so it never loads for a signed-out visitor.
  */
-export function SignedInOnly({ prompt, children }: { prompt: Prompt; children: ReactNode }) {
+export function SignedInOnly({ prompt, children }: { prompt: SignInPromptCopy; children: ReactNode }) {
     return (
         // The session is read per request, so the page waits for it rather than prerendering.
         <Suspense fallback={null}>

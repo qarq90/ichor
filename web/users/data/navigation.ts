@@ -21,26 +21,8 @@ import {
     Tent,
     Trophy,
     UserRound,
-    type LucideIcon,
 } from "lucide-react";
-
-/** A sub-page shown as a plain, always-visible link under its parent. */
-export type NavSubLink = {
-    label: string;
-    href: string;
-};
-
-export type NavLink = {
-    label: string;
-    href: string;
-    icon: LucideIcon;
-    children?: NavSubLink[];
-};
-
-export type NavSection = {
-    title: string;
-    items: NavLink[];
-};
+import type { NavSection } from "@/types/navigation";
 
 /**
  * Users-app navigation. Only static routes are listed; detail pages such as

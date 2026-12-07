@@ -1,15 +1,13 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { actionClass, type ActionVariant } from "./action-class";
+import { actionClass } from "./action-class";
+import type { ActionVariant } from "@/types/ui";
 import {
     Illustration,
-    RandomIllustration,
-    type IllustrationName,
-} from "@/components/illustration/illustration";
-import {
     isIllustrationSet,
-    type IllustrationSet,
-} from "@/components/illustration/illustration-sets";
+    RandomIllustration,
+} from "@/components/illustration/illustration";
+import type { IllustrationName, IllustrationSet } from "@/types/illustration";
 
 function cx(...classes: (string | false | null | undefined)[]) {
     return classes.filter(Boolean).join(" ");

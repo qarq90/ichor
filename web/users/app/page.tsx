@@ -1,62 +1,7 @@
 import Link from "next/link";
-import {
-    ArrowLeftRight,
-    ArrowRight,
-    BellRing,
-    Building2,
-    ClipboardCheck,
-    Droplet,
-    MapPin,
-    ShieldCheck,
-    Tent,
-    type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { PageLayout } from "@/components/page-layout/page-layout";
-
-const QUICK_LINKS: { label: string; text: string; href: string; icon: LucideIcon }[] = [
-    {
-        label: "Find a blood bank",
-        text: "See live stock by blood group near you.",
-        href: "/blood-banks",
-        icon: MapPin,
-    },
-    {
-        label: "Donation camps",
-        text: "Find a camp and book a time slot.",
-        href: "/camps",
-        icon: Tent,
-    },
-    {
-        label: "Can I donate?",
-        text: "A quick check before you book.",
-        href: "/eligibility",
-        icon: ClipboardCheck,
-    },
-    {
-        label: "Compatibility",
-        text: "Which blood groups can give to which.",
-        href: "/compatibility",
-        icon: ArrowLeftRight,
-    },
-];
-
-const STEPS: { title: string; text: string; icon: LucideIcon }[] = [
-    {
-        title: "Raise a request",
-        text: "Add the patient's details and the hospital's requisition slip.",
-        icon: Droplet,
-    },
-    {
-        title: "Donors are alerted",
-        text: "Compatible donors in the same city hear about it straight away.",
-        icon: BellRing,
-    },
-    {
-        title: "The blood bank verifies",
-        text: "Staff check the request and reserve or issue units from stock.",
-        icon: Building2,
-    },
-];
+import { HOW_IT_WORKS, QUICK_LINKS } from "@/data/home";
 
 export default function HomePage() {
     return (
@@ -117,7 +62,7 @@ export default function HomePage() {
                     How a request works
                 </h2>
                 <ol className="mt-5 grid gap-8 sm:grid-cols-3">
-                    {STEPS.map(({ title, text, icon: Icon }, i) => (
+                    {HOW_IT_WORKS.map(({ title, text, icon: Icon }, i) => (
                         <li key={title}>
                             <div className="flex items-center gap-3">
                                 <span className="flex size-9 items-center justify-center rounded-full bg-primary/10 text-primary">
