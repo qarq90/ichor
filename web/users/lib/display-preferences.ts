@@ -4,7 +4,7 @@ import { DEFAULT_DISPLAY_SETTINGS } from "@/data/display";
 /*
  * Display settings live in localStorage so they apply before the first paint (see
  * THEME_SCRIPT in app/layout.tsx). Keep the keys and attribute names in step with it.
- * Saving them to the account comes with the settings API.
+ * Signed-in users also get them saved to their account by DisplaySync.
  */
 export const THEME_STORAGE_KEY = "haema-theme";
 export const DISPLAY_STORAGE_KEY = "haema-display";

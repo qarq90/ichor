@@ -1,13 +1,8 @@
 "use client";
 
 import { useClerk, useUser } from "@clerk/nextjs";
-import { BLOOD_GROUPS, type BloodGroup } from "@haema/shared";
-import { QueryProblem } from "@/components/not-connected/not-connected";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useMyProfile } from "@/lib/queries/profile";
-import type { BloodGroupStatus } from "@/types/profile";
-import { AvailabilityControl } from "./availability-control";
 
 /** Two initials from the name, or the email's first letter. */
 function initialsOf(name: string | null, email: string | undefined) {
@@ -16,11 +11,10 @@ function initialsOf(name: string | null, email: string | undefined) {
     return email?.[0]?.toUpperCase() ?? "?";
 }
 
-/** Photo and name from Clerk (D14), then blood group and availability from Haema (§2.1). */
+/** Photo and name from Clerk (D14). Blood group and availability sit in the Eligibility card. */
 export function ProfileHeader() {
     const { user, isLoaded } = useUser();
     const clerk = useClerk();
-    const profile = useMyProfile();
 
     if (!isLoaded || !user) {
         return (
@@ -61,48 +55,7 @@ export function ProfileHeader() {
                         </div>
                     </div>
                 </div>
-
-                {profile.isSuccess && (
-                    <div className="flex flex-wrap items-center gap-6 md:justify-end">
-                        <BloodGroupBadge
-                            group={profile.data.details.bloodGroup}
-                            status={profile.data.bloodGroupStatus}
-                        />
-                        {profile.data.donor && (
-                            <AvailabilityControl
-                                availability={profile.data.donor.availability}
-                                openOffers={profile.data.donor.openOffers}
-                            />
-                        )}
-                    </div>
-                )}
-                {profile.isPending && <Skeleton className="h-16 w-56" />}
             </div>
-            {profile.isError && (
-                <QueryProblem
-                    error={profile.error}
-                    onRetry={() => void profile.refetch()}
-                    notConnected="Your blood group and availability will show here once the Haema API is connected."
-                    className="mt-6"
-                />
-            )}
         </section>
-    );
-}
-
-function BloodGroupBadge({ group, status }: { group: BloodGroup | "unknown"; status: BloodGroupStatus }) {
-    const known = (BLOOD_GROUPS as readonly string[]).includes(group);
-    return (
-        <div className="flex items-center gap-3">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-xl font-bold text-primary">
-                {known ? group : "?"}
-            </span>
-            <div className="text-sm">
-                <p className="font-medium">{known ? "Blood group" : "Blood group unknown"}</p>
-                <p className="text-muted-foreground">
-                    {status.kind === "confirmed" ? `Confirmed by ${status.bankName}` : "Self-reported"}
-                </p>
-            </div>
-        </div>
     );
 }

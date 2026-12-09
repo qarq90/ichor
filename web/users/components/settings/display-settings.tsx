@@ -28,7 +28,7 @@ import { Section } from "./section";
 import { Segmented } from "./segmented";
 import { ThemePreview } from "./theme-preview";
 
-const SAVED_NOTE = "Saved on this device. Syncing to your account comes with the Haema API.";
+const SAVED_NOTE = "Saved on this device, and to your account when you're signed in.";
 
 /** Settings → Display (spec §3.3). Changes preview at once and stick on Save changes. */
 export function DisplaySettingsForm() {

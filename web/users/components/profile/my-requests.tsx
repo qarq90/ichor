@@ -1,5 +1,6 @@
 "use client";
 
+import { REQUEST_STATUS_LABELS } from "@haema/shared";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -59,7 +60,7 @@ export function MyRequests({ empty }: { empty: ReactNode }) {
                                             )}
                                         </p>
                                         <p className="mt-0.5 text-sm text-muted-foreground">
-                                            {r.status} · Updated {formatDate(new Date(r.updatedAt), display.dateFormat)}
+                                            {REQUEST_STATUS_LABELS[r.status]} · Updated {formatDate(new Date(r.updatedAt), display.dateFormat)}
                                         </p>
                                     </div>
                                     <ChevronRight className="size-4 text-muted-foreground" aria-hidden="true" />

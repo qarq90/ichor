@@ -2,12 +2,11 @@
 
 import { useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { SOCIAL_PROVIDERS } from "@/data/social-providers";
 import type { SocialStrategy } from "@/types/auth";
-
-function cx(...classes: (string | false | null | undefined)[]) {
-    return classes.filter(Boolean).join(" ");
-}
 
 /** The frame of a sign-in or sign-up screen: a heading, the form, and a line below it. */
 export function AuthShell({
@@ -33,9 +32,6 @@ export function AuthShell({
     );
 }
 
-const inputClass =
-    "h-11 w-full rounded-xl border bg-transparent px-3.5 text-[15px] outline-none transition-colors placeholder:text-foreground/35 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25";
-
 /** A labelled input with its error message underneath. Passwords get a show/hide button. */
 export function Field({
     label,
@@ -53,37 +49,40 @@ export function Field({
 
     return (
         <div>
-            <label htmlFor={id} className="text-sm font-medium">
-                {label}
-            </label>
-            <div className="relative mt-1.5">
-                <input
+            <Label htmlFor={id}>{label}</Label>
+            {isPassword ? (
+                <InputGroup className="mt-1.5">
+                    <InputGroupInput
+                        id={id}
+                        type={shown ? "text" : "password"}
+                        aria-invalid={!!error}
+                        aria-describedby={error ? errorId : undefined}
+                        {...input}
+                    />
+                    <InputGroupAddon align="inline-end">
+                        <InputGroupButton
+                            size="icon-sm"
+                            onClick={() => setShown((s) => !s)}
+                            aria-label={shown ? "Hide password" : "Show password"}
+                        >
+                            {shown ? (
+                                <EyeOff className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+                            ) : (
+                                <Eye className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+                            )}
+                        </InputGroupButton>
+                    </InputGroupAddon>
+                </InputGroup>
+            ) : (
+                <Input
                     id={id}
-                    type={isPassword && shown ? "text" : type}
+                    type={type}
                     aria-invalid={!!error}
                     aria-describedby={error ? errorId : undefined}
-                    className={cx(
-                        inputClass,
-                        isPassword && "pr-11",
-                        error ? "border-primary" : "border-foreground/15",
-                    )}
+                    className="mt-1.5"
                     {...input}
                 />
-                {isPassword && (
-                    <button
-                        type="button"
-                        onClick={() => setShown((s) => !s)}
-                        aria-label={shown ? "Hide password" : "Show password"}
-                        className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-foreground/45 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/60"
-                    >
-                        {shown ? (
-                            <EyeOff className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
-                        ) : (
-                            <Eye className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
-                        )}
-                    </button>
-                )}
-            </div>
+            )}
             {error && (
                 <p id={errorId} className="mt-1.5 text-[13px] text-primary">
                     {error}

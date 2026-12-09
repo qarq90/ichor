@@ -8,7 +8,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { DEFAULT_DISPLAY_SETTINGS } from "@/data/display";
 import { useDisplaySettings } from "@/hooks/use-display-settings";
 import { formatDate } from "@/lib/format";
-import { useMyEligibility } from "@/lib/queries/profile";
+import { useMyEligibility, useMyProfile } from "@/lib/queries/profile";
+import { AvailabilityControl } from "./availability-control";
+import { BloodGroupBadge } from "./blood-group-badge";
 
 /**
  * "Can I donate yet?" (spec §2.2). The answer comes from the server's checkEligibility;
@@ -16,6 +18,9 @@ import { useMyEligibility } from "@/lib/queries/profile";
  */
 export function EligibilityCard() {
     const eligibility = useMyEligibility();
+    const profile = useMyProfile();
+    const details = profile.data?.details;
+    const donor = profile.data?.donor;
     const display = useDisplaySettings() ?? DEFAULT_DISPLAY_SETTINGS;
 
     return (
@@ -27,6 +32,15 @@ export function EligibilityCard() {
                 </Link>
             }
         >
+            {profile.isPending && <Skeleton className="mb-5 h-32 w-full rounded-2xl" />}
+            {(details || donor) && (
+                <div className="mb-5 space-y-4 border-b pb-5">
+                    {details && profile.data && (
+                        <BloodGroupBadge group={details.bloodGroup} status={profile.data.bloodGroupStatus} />
+                    )}
+                    {donor && <AvailabilityControl availability={donor.availability} openOffers={donor.openOffers} />}
+                </div>
+            )}
             {eligibility.isPending && <Skeleton className="h-16 w-full" />}
             {eligibility.isError && (
                 <QueryProblem

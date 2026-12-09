@@ -1,5 +1,3 @@
-import type { NotificationSettings } from "@haema/shared";
-
 /** Labels for the alert types in Settings → Notifications (spec §3.1). */
 export const ALERT_TYPE_COPY = {
     critical_requests: {
@@ -34,23 +32,5 @@ export const WEEKDAY_LABELS = {
     sun: "Sun",
 } as const;
 
-/**
- * What the form shows before the saved settings load, and while the API isn't connected.
- * These are the spec's defaults, not the user's data.
- */
-export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
-    alerts: {
-        critical_requests: true,
-        other_requests: true,
-        my_request_updates: true,
-        appointment_reminders: true,
-        can_donate_again: true,
-    },
-    radiusKm: 10,
-    quietHours: {
-        enabled: false,
-        from: "22:00",
-        to: "07:00",
-        days: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
-    },
-};
+/** What the form shows before the saved settings load; the server starts accounts on the same. */
+export { DEFAULT_NOTIFICATION_SETTINGS } from "@haema/shared";

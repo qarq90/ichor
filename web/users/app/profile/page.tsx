@@ -4,6 +4,7 @@ import { EmptyState, EmptyStateAction } from "@/components/empty-state/empty-sta
 import { PageLayout } from "@/components/page-layout/page-layout";
 import { DonationHistory } from "@/components/profile/donation-history";
 import { EligibilityCard } from "@/components/profile/eligibility-card";
+import { HealthGate } from "@/components/profile/health-check/health-gate";
 import { MyDetailsForm } from "@/components/profile/my-details-form";
 import { MyRequests } from "@/components/profile/my-requests";
 import { ProfileHeader } from "@/components/profile/profile-header";
@@ -25,12 +26,15 @@ export default function ProfilePage() {
             <PageLayout title="Profile" description="Only you can see this page.">
                 <div className="mt-10 space-y-6 lg:mt-14">
                     <ProfileHeader />
-                    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-                        <MyDetailsForm />
-                        <div className="lg:sticky lg:top-8">
-                            <EligibilityCard />
+                    {/* The health check comes first; My details and eligibility show once it's done. */}
+                    <HealthGate>
+                        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+                            <MyDetailsForm />
+                            <div className="lg:sticky lg:top-8">
+                                <EligibilityCard />
+                            </div>
                         </div>
-                    </div>
+                    </HealthGate>
                     <DonationHistory
                         empty={
                             <EmptyState

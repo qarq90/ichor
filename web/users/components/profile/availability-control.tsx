@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useId } from "react";
 import { LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -9,6 +9,7 @@ import {
     type Availability,
 } from "@haema/shared";
 import { ConfirmDialog } from "@/components/settings/confirm-dialog";
+import { DateField } from "@/components/forms/date-field";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -18,7 +19,6 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { DEFAULT_DISPLAY_SETTINGS } from "@/data/display";
 import { useDisplaySettings } from "@/hooks/use-display-settings";
@@ -48,6 +48,7 @@ export function AvailabilityControl({
     const [confirmOff, setConfirmOff] = useState<Availability | null>(null);
     const [pauseOpen, setPauseOpen] = useState(false);
     const [pauseDate, setPauseDate] = useState("");
+    const switchId = useId();
 
     const todayIso = today.toISOString().slice(0, 10);
     const paused = !!availability.pausedUntil && availability.pausedUntil > todayIso;
@@ -66,33 +67,39 @@ export function AvailabilityControl({
     }
 
     return (
-        <div className="flex flex-col gap-1.5">
-            <label className="flex cursor-pointer items-center gap-3">
+        // Same shape as the blood group badge beside it: a 56px tile, then a title and a second line.
+        <div className="flex items-center gap-3">
+            <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl">
                 <Switch
+                    id={switchId}
                     checked={on}
                     disabled={save.isPending}
                     onCheckedChange={(checked) => commit({ available: checked, pausedUntil: null })}
                 />
-                <span className="text-[15px] font-medium">
+            </span>
+            <div className="text-sm">
+                <label htmlFor={switchId} className="flex cursor-pointer items-center gap-2 font-medium">
                     {paused
                         ? `Paused until ${formatDate(new Date(`${availability.pausedUntil}T00:00:00`), display.dateFormat)}`
                         : on
                           ? "Available to donate"
                           : "Not available"}
-                </span>
-                {save.isPending && <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />}
-            </label>
-            <div className="pl-12 text-sm">
+                    {save.isPending && <LoaderCircle className="size-3.5 animate-spin" aria-hidden="true" />}
+                </label>
                 {paused ? (
-                    <Button variant="link" className="h-auto p-0" onClick={() => commit({ available: true, pausedUntil: null })}>
+                    <Button
+                        variant="link"
+                        className="h-auto p-0 text-sm font-normal"
+                        onClick={() => commit({ available: true, pausedUntil: null })}
+                    >
                         Resume now
                     </Button>
+                ) : on ? (
+                    <Button variant="link" className="h-auto p-0 text-sm font-normal" onClick={() => setPauseOpen(true)}>
+                        Pause until…
+                    </Button>
                 ) : (
-                    on && (
-                        <Button variant="link" className="h-auto p-0" onClick={() => setPauseOpen(true)}>
-                            Pause until…
-                        </Button>
-                    )
+                    <p className="text-muted-foreground">Not matched for requests</p>
                 )}
             </div>
 
@@ -105,13 +112,13 @@ export function AvailabilityControl({
                             available again, and we&apos;ll let you know.
                         </DialogDescription>
                     </DialogHeader>
-                    <Input
-                        type="date"
+                    <DateField
                         aria-label="Pause until"
                         min={minPause}
                         max={maxPause}
-                        value={pauseDate}
-                        onChange={(e) => setPauseDate(e.target.value)}
+                        value={pauseDate || null}
+                        onChange={(v) => setPauseDate(v ?? "")}
+                        placeholder="Pick a date"
                     />
                     <p className="text-sm text-muted-foreground">
                         Between tomorrow and {AVAILABILITY_PAUSE_MAX_DAYS} days from today.

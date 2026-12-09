@@ -1,4 +1,4 @@
-import type { Availability, BloodGroup, MyDetails } from "@haema/shared";
+import type { Availability, BloodGroup, MyDetails, RequestStatus } from "@haema/shared";
 
 /** Who last set the user's blood group (spec §2.3). */
 export type BloodGroupStatus =
@@ -7,7 +7,10 @@ export type BloodGroupStatus =
 
 /** GET /me/profile. `donor` is null for users who haven't become donors. */
 export type MyProfile = {
-    details: MyDetails;
+    /** Null until the user saves My details for the first time. */
+    details: MyDetails | null;
+    /** Filled in from the health check for a first save; never saved by itself. */
+    suggested: Partial<Pick<MyDetails, "bloodGroup" | "gender">>;
     bloodGroupStatus: BloodGroupStatus;
     /** Set once a bank records a donation; the date is then read-only (P2). */
     lastDonationSetBy: { bankName: string } | null;
@@ -39,7 +42,7 @@ export type MyRequestSummary = {
     bloodGroup: BloodGroup;
     units: number;
     urgency: "normal" | "urgent" | "critical";
-    status: string;
+    status: RequestStatus;
     updatedAt: string;
 };
 

@@ -1,12 +1,7 @@
 import type { DisplaySettings } from "@haema/shared";
 
-/** Used until the user picks something else (spec §3.3). */
-export const DEFAULT_DISPLAY_SETTINGS: DisplaySettings = {
-    theme: "system",
-    textSize: "100",
-    dateFormat: "d_mmm_yyyy",
-    timeFormat: "12h",
-};
+/** Used until the user picks something else (spec §3.3); shared with the server. */
+export { DEFAULT_DISPLAY_SETTINGS } from "@haema/shared";
 
 export const THEME_OPTIONS = [
     { value: "system", label: "System", description: "Matches your device" },

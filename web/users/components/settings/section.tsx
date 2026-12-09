@@ -9,6 +9,7 @@ export function Section({
     footer,
     children,
     className,
+    wideDescription,
 }: {
     title: ReactNode;
     description?: ReactNode;
@@ -18,15 +19,17 @@ export function Section({
     footer?: ReactNode;
     children?: ReactNode;
     className?: string;
+    /** Lets the description run the full width of the card instead of a reading width. */
+    wideDescription?: boolean;
 }) {
     return (
         <section className={cn("rounded-2xl border bg-card text-card-foreground", className)}>
             <div className="px-5 py-6 sm:px-7">
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="min-w-0">
+                    <div className={cn("min-w-0", wideDescription && "flex-1")}>
                         <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
                         {description && (
-                            <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
+                            <p className={cn("mt-1 text-sm leading-6 text-muted-foreground", !wideDescription && "max-w-2xl")}>
                                 {description}
                             </p>
                         )}

@@ -230,3 +230,14 @@ body {
     font-weight: 600;
     color: var(--foreground);
 }
+
+/* Browser autofill paints inputs its own yellow. The long transition keeps the field's own
+   background without a box-shadow, so the focus ring still shows. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  /* !important: the inputs set their own transition utility. */
+  transition: background-color 9999s ease-out 0s !important;
+}

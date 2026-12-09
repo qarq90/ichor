@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Download } from "lucide-react";
 import { toast } from "sonner";
-import { privacySettingsSchema, type PrivacySettings } from "@haema/shared";
+import { DEFAULT_PRIVACY_SETTINGS, privacySettingsSchema, type PrivacySettings } from "@haema/shared";
 import { NotConnected, QueryProblem } from "@/components/not-connected/not-connected";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
@@ -22,7 +22,7 @@ import { SaveBar } from "./save-bar";
 import { Section } from "./section";
 
 /** The spec's default (D9): the donor's number stays private. */
-const DEFAULT_PRIVACY: PrivacySettings = { contactSharing: "private" };
+const DEFAULT_PRIVACY: PrivacySettings = DEFAULT_PRIVACY_SETTINGS;
 
 /** Settings → Privacy: contact sharing, what others see, and download my data (spec §3.2). */
 export function PrivacySettingsForm() {

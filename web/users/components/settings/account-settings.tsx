@@ -311,16 +311,17 @@ function DeleteAccount() {
     return (
         <Section
             title="Delete account"
+            wideDescription
             description="Removes your profile, settings, notifications and sign-in. Your donation records stay with the blood banks, because they're medical records, but your name and contact details are removed from them. You can't undo this."
             className="border-destructive/40"
-            action={
+            footer={
                 <Button variant="destructive" disabled>
                     <Trash2 aria-hidden="true" />
                     Delete my account
                 </Button>
             }
         >
-            <NotConnected description="Deleting an account also cancels appointments and tells the blood banks, so it runs on the Haema API, which isn't connected yet." />
+            <NotConnected description="Deleting an account cancels appointments and tells blood banks, so it needs the Haema API (not connected yet)." />
         </Section>
     );
 }

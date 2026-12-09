@@ -3,9 +3,18 @@
 import { useState } from "react";
 import { useClerk } from "@clerk/nextjs";
 import { useForm } from "react-hook-form";
+import { HeartPulse } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { BLOOD_GROUPS, GENDERS, myDetailsSchema, type MyDetails } from "@haema/shared";
+import {
+    BLOOD_GROUPS,
+    GENDERS,
+    PROFILE_MAX_AGE,
+    PROFILE_MIN_AGE,
+    myDetailsSchema,
+    type MyDetails,
+} from "@haema/shared";
+import { DateField } from "@/components/forms/date-field";
 import { QueryProblem } from "@/components/not-connected/not-connected";
 import { ConfirmDialog } from "@/components/settings/confirm-dialog";
 import { SaveBar } from "@/components/settings/save-bar";
@@ -21,6 +30,7 @@ import {
     FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
     Select,
@@ -57,7 +67,13 @@ export function MyDetailsForm() {
                     <DetailsFields profile={null} />
                 </>
             )}
-            {profile.isSuccess && <DetailsFields profile={profile.data} />}
+            {profile.isSuccess && (
+                // Remount when the health check suggestions change, so the new values fill in.
+                <DetailsFields
+                    key={profile.data.details ? "saved" : JSON.stringify(profile.data.suggested)}
+                    profile={profile.data}
+                />
+            )}
         </Section>
     );
 }
@@ -68,21 +84,29 @@ function DetailsFields({ profile }: { profile: MyProfile | null }) {
     const save = useSaveMyDetails();
     const form = useForm<MyDetails>({
         resolver: zodResolver(myDetailsSchema),
-        defaultValues: profile?.details,
+        defaultValues: startingValues(profile),
     });
+    const fromHealthCheck = !!profile && !profile.details && Object.keys(profile.suggested).length > 0;
     const { isDirty } = form.formState;
     const [pending, setPending] = useState<MyDetails | null>(null);
     // Without saved values every field reads as changed, so only warn once the form is live.
     useUnsavedChangesWarning(isDirty && !locked);
 
-    const savedGroup = profile?.details.bloodGroup;
+    const [dobRange] = useState(() => {
+        const now = new Date();
+        const iso = (yearsAgo: number) =>
+            `${now.getFullYear() - yearsAgo}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        return { min: iso(PROFILE_MAX_AGE + 1), max: iso(PROFILE_MIN_AGE), today: iso(0) };
+    });
+
+    const savedGroup = profile?.details?.bloodGroup;
     const groupStatus = profile?.bloodGroupStatus;
     const bankSetLastDonation = profile?.lastDonationSetBy;
 
     function submit(values: MyDetails) {
         save.mutate(values, {
             onSuccess: (saved) => {
-                form.reset(saved.details);
+                form.reset(saved.details ?? values);
                 toast.success("Your details are saved");
             },
             onError: () => toast.error("We couldn't save your details. Try again."),
@@ -100,7 +124,13 @@ function DetailsFields({ profile }: { profile: MyProfile | null }) {
     return (
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
-                <fieldset disabled={locked} className="grid min-w-0 gap-6 sm:grid-cols-2">
+                {fromHealthCheck && (
+                    <p className="mb-6 flex items-center gap-2 rounded-2xl border bg-muted px-4 py-3 text-sm text-muted-foreground">
+                        <HeartPulse className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                        Blood group and gender are filled in from your health check. Add the rest and save.
+                    </p>
+                )}
+                <fieldset disabled={locked} className="grid min-w-0 items-start gap-6 sm:grid-cols-2">
                     <FormField
                         control={form.control}
                         name="bloodGroup"
@@ -133,7 +163,14 @@ function DetailsFields({ profile }: { profile: MyProfile | null }) {
                             <FormItem>
                                 <FormLabel>Date of birth</FormLabel>
                                 <FormControl>
-                                    <Input type="date" {...field} value={field.value ?? ""} />
+                                    <DateField
+                                        value={field.value}
+                                        onChange={(v) => field.onChange(v ?? "")}
+                                        onBlur={field.onBlur}
+                                        min={dobRange.min}
+                                        max={dobRange.max}
+                                        placeholder="Pick your birth date"
+                                    />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -174,12 +211,12 @@ function DetailsFields({ profile }: { profile: MyProfile | null }) {
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Weight</FormLabel>
-                                <div className="relative">
+                                <InputGroup>
                                     <FormControl>
-                                        <Input
+                                        <InputGroupInput
                                             type="number"
                                             inputMode="numeric"
-                                            className="pr-12"
+                                            className="[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                             name={field.name}
                                             ref={field.ref}
                                             onBlur={field.onBlur}
@@ -187,10 +224,10 @@ function DetailsFields({ profile }: { profile: MyProfile | null }) {
                                             onChange={(e) => field.onChange(e.target.valueAsNumber)}
                                         />
                                     </FormControl>
-                                    <span className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-sm text-muted-foreground">
-                                        kg
-                                    </span>
-                                </div>
+                                    <InputGroupAddon align="inline-end">
+                                        <InputGroupText>kg</InputGroupText>
+                                    </InputGroupAddon>
+                                </InputGroup>
                                 <FormMessage />
                             </FormItem>
                         )}
@@ -203,15 +240,14 @@ function DetailsFields({ profile }: { profile: MyProfile | null }) {
                             <FormItem>
                                 <FormLabel>Last donation</FormLabel>
                                 <FormControl>
-                                    <Input
-                                        type="date"
-                                        name={field.name}
-                                        ref={field.ref}
+                                    <DateField
+                                        value={field.value}
+                                        onChange={field.onChange}
                                         onBlur={field.onBlur}
-                                        value={field.value ?? ""}
-                                        onChange={(e) => field.onChange(e.target.value || null)}
+                                        max={dobRange.today}
+                                        placeholder="Never donated"
+                                        clearable
                                         readOnly={!!bankSetLastDonation}
-                                        aria-readonly={!!bankSetLastDonation}
                                     />
                                 </FormControl>
                                 {bankSetLastDonation ? (
@@ -255,17 +291,17 @@ function DetailsFields({ profile }: { profile: MyProfile | null }) {
                         </div>
                         <p className="mt-1.5 text-sm text-muted-foreground">
                             Verified with a code. Only needed if you choose to share it with a requester in
-                            Settings → Privacy.
+                            Settings.
                         </p>
                     </div>
                 </fieldset>
 
-                <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t pt-5">
+                <div className="mt-6 flex flex-wrap items-center justify-end gap-3 ">
                     <SaveBar
                         dirty={isDirty}
                         saving={save.isPending}
                         disabled={locked}
-                        onDiscard={() => form.reset(profile?.details)}
+                        onDiscard={() => form.reset(startingValues(profile))}
                     />
                 </div>
             </form>
@@ -304,6 +340,15 @@ function DetailsFields({ profile }: { profile: MyProfile | null }) {
             )}
         </Form>
     );
+}
+
+/**
+ * Saved details, or the health check's suggestions for a first save. "Last donation" starts
+ * empty (null), which the schema accepts; undefined would fail as "Enter a real date".
+ */
+function startingValues(profile: MyProfile | null): Partial<MyDetails> | undefined {
+    if (!profile) return undefined;
+    return profile.details ?? { lastDonationDate: null, ...profile.suggested };
 }
 
 function DetailsSkeleton() {
