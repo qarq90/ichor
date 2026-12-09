@@ -9,9 +9,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "@clerk/express": "^2.1.105",
+    "@haema/db": "workspace:*",
+    "cors": "^2.8.6",
+    "express": "^5.1.0",
+    "helmet": "^8.3.0",
+    "zod": "^4.6.7",
+    "@haema/shared": "workspace:*"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.0",
     "@types/node": "^22.0.0",
     "tsx": "^4.20.0",
