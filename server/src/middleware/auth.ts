@@ -1,4 +1,4 @@
-import { getAuth } from "@clerk/express";
+import { clerkClient, getAuth } from "@clerk/express";
 import type { RequestHandler } from "express";
 import { AppError } from "../lib/app-error";
 
@@ -22,4 +22,24 @@ export function clerkUserId(req: Parameters<RequestHandler>[0]): string {
     const { userId } = getAuth(req);
     if (!userId) throw new AppError(401, "unauthenticated", "Sign in to continue.");
     return userId;
+}
+
+/**
+ * Lets the request through only for a Haema admin: Clerk publicMetadata.role = "admin"
+ * (CLAUDE.md §7). Read from Clerk on every call, never from the client. Use after requireAuth().
+ */
+export function requireRole(role: "admin"): RequestHandler {
+    return async (req, _res, next) => {
+        try {
+            const { userId } = getAuth(req);
+            if (!userId) throw new AppError(401, "unauthenticated", "Sign in to continue.");
+            const user = await clerkClient.users.getUser(userId);
+            if (user.publicMetadata.role !== role) {
+                throw new AppError(403, "forbidden", "Only blood bank staff can do this.");
+            }
+            next();
+        } catch (err) {
+            next(err);
+        }
+    };
 }

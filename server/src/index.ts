@@ -5,6 +5,7 @@ import express from "express";
 import helmet from "helmet";
 import { env } from "./lib/env";
 import { errorHandler, notFound } from "./middleware/error-handler";
+import { adminRouter } from "./routes/admin";
 import { contactRouter } from "./routes/contact";
 import { meRouter } from "./routes/me";
 
@@ -22,6 +23,7 @@ app.get("/health", (_req, res) => {
 
 app.use("/api/v1/me", meRouter);
 app.use("/api/v1/contact", contactRouter);
+app.use("/api/v1/admin", adminRouter);
 
 app.use(notFound);
 app.use(errorHandler);

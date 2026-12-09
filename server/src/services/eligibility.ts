@@ -1,4 +1,4 @@
-import { checkEligibility } from "@haema/shared";
+import { checkEligibility, type EligibilityProfile, type HealthResult } from "@haema/shared";
 import { eq, schema } from "@haema/db";
 import { db } from "../lib/db";
 import { todayInIndia } from "./health";
@@ -13,13 +13,13 @@ export type MyEligibility = {
     reasons: string[];
 };
 
-/**
- * Profile rules (age, weight, gap since the last donation) plus the latest health check.
- * A health-check wait that has passed no longer counts; one that can't pass blocks for good.
- */
+/** GET /me/eligibility: profile rules plus the latest health check. */
 export async function getEligibility(clerkId: string): Promise<MyEligibility> {
-    const userId = await userIdFor(clerkId);
-    const today = todayInIndia();
+    return eligibilityForUser(await userIdFor(clerkId));
+}
+
+/** The same answer for any donor by their `users` id; used by GET /me and the admin donor view. */
+export async function eligibilityForUser(userId: string): Promise<MyEligibility> {
     const [donor] = await db.select().from(donorProfiles).where(eq(donorProfiles.userId, userId));
     if (!donor) {
         return {
@@ -28,17 +28,28 @@ export async function getEligibility(clerkId: string): Promise<MyEligibility> {
             reasons: ["Add your date of birth, weight and city in My details to see when you can donate."],
         };
     }
+    const [check] = await db
+        .select({ result: healthQuestionnaires.result })
+        .from(healthQuestionnaires)
+        .where(eq(healthQuestionnaires.userId, userId));
+    return combineEligibility(donor, check?.result ?? null, todayInIndia());
+}
 
+/**
+ * Profile rules (age, weight, gap since the last donation) plus the latest health check, on
+ * `today`. A health-check wait that has passed no longer counts; one that can't pass blocks for good.
+ */
+export function combineEligibility(
+    donor: EligibilityProfile,
+    health: HealthResult | null,
+    today: string,
+): MyEligibility {
     const profile = checkEligibility(donor, today);
     const reasons = [...profile.reasons];
     let blocked = !profile.eligible && !profile.nextEligibleDate;
     const waits = profile.nextEligibleDate ? [profile.nextEligibleDate] : [];
 
-    const [check] = await db
-        .select({ result: healthQuestionnaires.result })
-        .from(healthQuestionnaires)
-        .where(eq(healthQuestionnaires.userId, userId));
-    for (const finding of check?.result.findings ?? []) {
+    for (const finding of health?.findings ?? []) {
         if (!finding.until) {
             reasons.push(finding.reason);
             blocked = true;
