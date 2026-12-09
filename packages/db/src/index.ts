@@ -7,3 +7,6 @@ export function createDb(url: string) {
 }
 
 export { schema };
+
+// Query helpers, re-exported so the server uses the same drizzle-orm as the schema.
+export { and, asc, desc, eq, inArray, isNull, or, sql } from "drizzle-orm";

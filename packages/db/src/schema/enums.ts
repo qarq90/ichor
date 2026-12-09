@@ -1,5 +1,5 @@
 import { pgEnum } from "drizzle-orm/pg-core";
-import { BLOOD_GROUPS, CONTACT_SHARING, GENDERS } from "@haema/shared";
+import { BLOOD_GROUPS, CONTACT_SHARING, CONTACT_TOPICS, GENDERS } from "@haema/shared";
 
 /*
  * Postgres enums (CLAUDE.md §6). Where @haema/shared already lists the values, the enum
@@ -122,3 +122,8 @@ export const contactChangeStatus = pgEnum("contact_change_status", [
     "expired",
     "cancelled",
 ]);
+
+/** What a Contact message is about (shared CONTACT_TOPICS). */
+export const contactTopic = pgEnum("contact_topic", CONTACT_TOPICS);
+
+export const contactMessageStatus = pgEnum("contact_message_status", ["new", "in_progress", "closed"]);

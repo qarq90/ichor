@@ -79,7 +79,8 @@ export const userSettings = pgTable("user_settings", {
     /** Bumped on every save, so two tabs can't silently overwrite each other. */
     version: integer().notNull().default(1),
     notifications: jsonb().$type<NotificationSettings>().notNull(),
-    display: jsonb().$type<DisplaySettings>().notNull(),
+    /** Null until the user's display choices first reach the account (web DisplaySync). */
+    display: jsonb().$type<DisplaySettings>(),
     contactSharing: contactSharing().notNull().default("private"),
     /** Staff-only preferences (landing page, density, confirmations); null for everyone else. */
     staff: jsonb().$type<Record<string, unknown>>(),

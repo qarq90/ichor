@@ -4,12 +4,14 @@ import { auditLogs } from "./audit";
 import { bankMembers, bloodBanks } from "./banks";
 import { blogPosts } from "./blog";
 import { campSlots, camps } from "./camps";
+import { healthQuestionnaires } from "./health";
 import { doctorAppointments, doctorAvailability, doctors, prescriptions } from "./doctors";
 import { donations } from "./donations";
 import { inventoryUnits, unitEvents } from "./inventory";
 import { notifications } from "./notifications";
 import { badges, questPoints, squadMembers, squads, userBadges } from "./quest";
 import { rareBloodTypes, rareDonors } from "./rare";
+import { contactMessages } from "./support";
 import { bloodRequests, documents, requestResponses } from "./requests";
 import { dataExports, donorProfiles, pushTokens, userSettings, users } from "./users";
 
@@ -21,6 +23,7 @@ import { dataExports, donorProfiles, pushTokens, userSettings, users } from "./u
 
 export const usersRelations = relations(users, ({ one, many }) => ({
     donorProfile: one(donorProfiles),
+    healthQuestionnaire: one(healthQuestionnaires),
     settings: one(userSettings),
     pushTokens: many(pushTokens),
     dataExports: many(dataExports),
@@ -224,4 +227,12 @@ export const rareDonorsRelations = relations(rareDonors, ({ one }) => ({
 
 export const auditLogsRelations = relations(auditLogs, ({ one }) => ({
     actor: one(users, { fields: [auditLogs.actorId], references: [users.id] }),
+}));
+
+export const healthQuestionnairesRelations = relations(healthQuestionnaires, ({ one }) => ({
+    user: one(users, { fields: [healthQuestionnaires.userId], references: [users.id] }),
+}));
+
+export const contactMessagesRelations = relations(contactMessages, ({ one }) => ({
+    user: one(users, { fields: [contactMessages.userId], references: [users.id] }),
 }));

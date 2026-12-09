@@ -12,5 +12,7 @@ export * from "./notifications";
 export * from "./blog";
 export * from "./quest";
 export * from "./rare";
+export * from "./health";
 export * from "./audit";
+export * from "./support";
 export * from "./relations";
