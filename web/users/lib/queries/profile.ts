@@ -18,9 +18,10 @@ export const profileKeys = {
     requests: ["me", "requests"] as const,
 };
 
-export function useMyProfile() {
+/** `enabled: false` skips the request, e.g. on a public page before sign-in. */
+export function useMyProfile({ enabled = true }: { enabled?: boolean } = {}) {
     const api = useApi();
-    return useQuery({ queryKey: profileKeys.profile, queryFn: () => api<MyProfile>("/me/profile") });
+    return useQuery({ queryKey: profileKeys.profile, queryFn: () => api<MyProfile>("/me/profile"), enabled });
 }
 
 /** Saves "My details"; eligibility is worked out again from the new values. */
