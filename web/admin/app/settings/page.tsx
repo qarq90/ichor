@@ -1,10 +1,6 @@
-import type { Metadata } from "next";
-import { PageLayout } from "@/components/page-layout/page-layout";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-    title: "Settings",
-};
-
-export default function SettingsPage() {
-    return <PageLayout title="Settings" />;
+/** Settings opens on Profile (staff settings spec §1.1). */
+export default function SettingsIndexPage() {
+    redirect("/settings/profile");
 }

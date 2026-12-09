@@ -1,30 +1,14 @@
 import type { ReactNode } from "react";
-import { PageOutline } from "@/components/page-outline/page-outline";
-import { PageLayout } from "@/components/page-layout/page-layout";
-import type { DocSection, OutlineGroup } from "@/types/doc";
-
-function toOutline(sections: DocSection[]): OutlineGroup[] {
-    const groups: OutlineGroup[] = [];
-    for (const s of sections) {
-        const last = groups.at(-1);
-        if (last && last.title === s.group)
-            last.items.push({ id: s.id, label: s.title });
-        else
-            groups.push({
-                title: s.group,
-                items: [{ id: s.id, label: s.title }],
-            });
-    }
-    return groups;
-}
+import { SettingsFrame } from "@/components/settings/settings-page";
+import type { DocSection } from "@/types/doc";
 
 // Phones have a 56px sticky top bar, so jumps there stop lower.
 const sectionScroll = "scroll-mt-20 md:scroll-mt-6";
 
 /**
- * Long-form page (terms, privacy, FAQ, about): the text in a readable column, with a
- * bookmark outline of its sections on the right. A group is a heading of its own (h2),
- * with its sections (h3) beneath it.
+ * Long-form page (terms, privacy, FAQ, about), laid out like Settings: the page's title on
+ * top, the settings nav on the left and the text beside it. A group is a heading of its
+ * own (h2), with its sections (h3) beneath it.
  */
 export function DocPage({
     title,
@@ -38,12 +22,19 @@ export function DocPage({
     sections: DocSection[];
 }) {
     return (
-        <PageLayout
-            title={title}
-            meta={updated && `Last updated ${updated}`}
-            description={intro}
-            aside={<PageOutline title={title} groups={toOutline(sections)} />}
-        >
+        <SettingsFrame heading={title}>
+            {(updated || intro) && (
+                <header>
+                    {updated && (
+                        <p className="text-sm text-foreground/55">Last updated {updated}</p>
+                    )}
+                    {intro && (
+                        <div className="mt-3 text-lg leading-8 text-foreground/70 first:mt-0">
+                            {intro}
+                        </div>
+                    )}
+                </header>
+            )}
             <article>
                 {sections.map((s, i) => {
                     const startsGroup =
@@ -76,6 +67,6 @@ export function DocPage({
                     );
                 })}
             </article>
-        </PageLayout>
+        </SettingsFrame>
     );
 }

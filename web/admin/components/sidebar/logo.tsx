@@ -6,17 +6,17 @@ import { Droplet } from "lucide-react";
  */
 export function LogoMark() {
     return (
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Droplet className="size-[18px] fill-current" strokeWidth={1.75} aria-hidden="true" />
+        <span className="flex size-6 shrink-0 items-center justify-center rounded-lg text-foreground">
+            <Droplet className="size-12 outline-foreground" strokeWidth={1.75} aria-hidden="true" />
         </span>
     );
 }
 
 /** "Haema" spelt HαEMα: capitals, with each α a little larger. Screen readers hear "Haema". */
 export function LogoWordmark() {
-    const alpha = <span className="text-[1.2em] leading-none">α</span>;
+    const alpha = <span className="text-[1.4em] leading-none">α</span>;
     return (
-        <span className="truncate text-[17px] font-semibold tracking-wide">
+        <span className="truncate text-[17px] font-semibold tracking-widest">
             <span aria-hidden="true">
                 H{alpha}EM{alpha}
             </span>

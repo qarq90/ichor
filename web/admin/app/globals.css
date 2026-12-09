@@ -1,46 +1,82 @@
 @import "tailwindcss";
+/* Enter and exit animations used by the ShadCN dialogs, menus and selects. */
+@import "tw-animate-css";
 
 /* Light theme: the dark theme's colours swapped. */
 :root {
-  /* San Francisco: Apple licenses it only as a system font, so we use the system stack.
+    /* San Francisco: Apple licenses it only as a system font, so we use the system stack.
      Apple devices get SF; other platforms fall back to their own system UI font. */
-  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-system-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --background: #fafafa;
-  --foreground: #1c1c1e;
-  --primary: #e05a5a; /* soft red */
-  --primary-foreground: #fafafa;
-  --sidebar: #fafafa;
-  --sidebar-foreground: #1c1c1e; /* the sidebar matches the page theme */
-  color-scheme: light;
+    --font-system:
+        -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+        system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-system-mono:
+        ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+        "Liberation Mono", monospace;
+    --background: #fafafa;
+    --foreground: #1c1c1e;
+    --primary: #e05a5a; /* soft red */
+    --primary-foreground: #fafafa;
+    --sidebar: #fafafa;
+    --sidebar-foreground: #1c1c1e; /* the sidebar matches the page theme */
+    --surface: #ffffff; /* cards, menus and dialogs */
+    --destructive: #c62828;
+    /* How strongly borders and secondary text show. High contrast raises them. */
+    --border-mix: 12%;
+    --input-mix: 15%;
+    --muted-mix: 62%;
+    color-scheme: light;
+
+    /* ShadCN's names, built from the colours above so every theme gets them for free. */
+    --card: var(--surface);
+    --card-foreground: var(--foreground);
+    --popover: var(--surface);
+    --popover-foreground: var(--foreground);
+    --muted: color-mix(in srgb, var(--foreground) 5%, var(--background));
+    --muted-foreground: color-mix(in srgb, var(--foreground) var(--muted-mix), var(--background));
+    --accent: color-mix(in srgb, var(--foreground) 6%, var(--background));
+    --accent-foreground: var(--foreground);
+    --secondary: color-mix(in srgb, var(--foreground) 7%, var(--background));
+    --secondary-foreground: var(--foreground);
+    --border: color-mix(in srgb, var(--foreground) var(--border-mix), var(--background));
+    --input: color-mix(in srgb, var(--foreground) var(--input-mix), var(--background));
+    --ring: var(--primary);
+    --radius: 0.75rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --font-sans: var(--font-system);
-  --font-mono: var(--font-system-mono);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --font-sans: var(--font-system);
+    --font-mono: var(--font-system-mono);
 }
 
 /*
- * Theme: follows the system until the user picks one with the sidebar toggle, which sets
- * data-theme="light" or "dark" on <html> (applied before paint by the script in layout.tsx).
+ * Theme: follows the system until the user picks one (sidebar toggle or Settings → Display),
+ * which sets data-theme on <html> (applied before paint by the script in layout.tsx).
  */
 :root[data-theme="dark"] {
-  color-scheme: dark;
-  --background: #1c1c1e;
-  --foreground: #fafafa;
-  --primary: #f07575; /* soft red, lifted for the dark background */
-  --primary-foreground: #1c1c1e;
-  --sidebar: #1c1c1e;
-  --sidebar-foreground: #fafafa;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --background: #1c1c1e;
     --foreground: #fafafa;
@@ -48,91 +84,160 @@
     --primary-foreground: #1c1c1e;
     --sidebar: #1c1c1e;
     --sidebar-foreground: #fafafa;
-  }
+    --surface: #232325;
+    --destructive: #ff6b6b;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --background: #1c1c1e;
+        --foreground: #fafafa;
+        --primary: #f07575; /* soft red, lifted for the dark background */
+        --primary-foreground: #1c1c1e;
+        --sidebar: #1c1c1e;
+        --sidebar-foreground: #fafafa;
+        --surface: #232325;
+        --destructive: #ff6b6b;
+    }
 }
 
 /*
- * Theme switches fade over 0.25s. ThemeToggle adds this class for the length of the fade
- * only, so it never slows down hovers or other transitions.
+ * High contrast: black on white (or white on black when the system is dark), text at least
+ * 7:1, stronger borders. Red stays for alerts and main actions only.
  */
-@media (prefers-reduced-motion: no-preference) {
-  html.theme-transition,
-  html.theme-transition *,
-  html.theme-transition *::before,
-  html.theme-transition *::after {
-    transition-property: background-color, border-color, color, fill, stroke, text-decoration-color !important;
-    transition-duration: 0.25s !important;
-    transition-timing-function: ease !important;
-    transition-delay: 0s !important;
-  }
+:root[data-theme="contrast"] {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #000000;
+    --primary: #9f1d17;
+    --primary-foreground: #ffffff;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #000000;
+    --surface: #ffffff;
+    --destructive: #9f1d17;
+    --border-mix: 60%;
+    --input-mix: 75%;
+    --muted-mix: 82%;
+}
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="contrast"] {
+        color-scheme: dark;
+        --background: #000000;
+        --foreground: #ffffff;
+        --primary: #ff9a93;
+        --primary-foreground: #000000;
+        --sidebar: #000000;
+        --sidebar-foreground: #ffffff;
+        --surface: #000000;
+        --destructive: #ff9a93;
+    }
+}
+
+/* Text size (Settings → Display) scales the page content, but not the sidebar. */
+:root[data-text-size="112.5"] .app-content {
+    zoom: 1.125;
+}
+:root[data-text-size="125"] .app-content {
+    zoom: 1.25;
+}
+
+@layer base {
+    * {
+        border-color: var(--border);
+        outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
+    }
+}
+
+/*
+ * Theme switches cross-fade the whole page in one go over 0.25s (a view transition started
+ * in lib/display-preferences.ts), so every part of every page changes at the same pace.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.25s;
+    animation-timing-function: ease;
 }
 
 /* `dark:` utilities follow the same rule: a saved choice first, otherwise the system. */
 @custom-variant dark {
-  &:where([data-theme="dark"], [data-theme="dark"] *) {
-    @slot;
-  }
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
-      @slot;
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+        @slot;
     }
-  }
+    @media (prefers-color-scheme: dark) {
+        &:where(
+            :root:not([data-theme="light"]),
+            :root:not([data-theme="light"]) *
+        ) {
+            @slot;
+        }
+    }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-system);
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-system);
 }
 
 /* Jumping to a section from the page outline scrolls smoothly, unless motion is reduced. */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 /* Body text of long-form pages (terms, privacy, FAQ, about). */
 .doc-prose {
-  font-size: 15px;
-  line-height: 1.75;
-  color: color-mix(in srgb, var(--foreground) 80%, transparent);
+    font-size: 15px;
+    line-height: 1.75;
+    color: color-mix(in srgb, var(--foreground) 80%, transparent);
 }
 .doc-prose > * + * {
-  margin-top: 0.75rem;
+    margin-top: 0.75rem;
 }
 .doc-prose ul {
-  list-style: disc;
-  padding-left: 1.25rem;
+    list-style: disc;
+    padding-left: 1.25rem;
 }
 .doc-prose li + li {
-  margin-top: 0.25rem;
+    margin-top: 0.25rem;
 }
 .doc-prose strong {
-  font-weight: 600;
-  color: var(--foreground);
+    font-weight: 600;
+    color: var(--foreground);
 }
 .doc-prose a {
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 .doc-prose h4 {
-  margin-top: 1.25rem;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--foreground);
+    margin-top: 1.25rem;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--foreground);
 }
 .doc-prose ol {
-  list-style: decimal;
-  padding-left: 1.25rem;
+    list-style: decimal;
+    padding-left: 1.25rem;
 }
 .doc-prose dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.375rem 1rem;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.375rem 1rem;
 }
 .doc-prose dt {
-  font-weight: 600;
-  color: var(--foreground);
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+/* Browser autofill paints inputs its own yellow. The long transition keeps the field's own
+   background without a box-shadow, so the focus ring still shows. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  /* !important: the inputs set their own transition utility. */
+  transition: background-color 9999s ease-out 0s !important;
 }

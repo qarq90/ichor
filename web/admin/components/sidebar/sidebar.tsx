@@ -22,12 +22,10 @@ function isWithin(pathname: string | null, href: string) {
 }
 
 const rowBase =
-    "flex h-8 min-w-0 items-center gap-2.5 rounded-lg text-[15px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/60";
+    "flex h-8 min-w-0 items-center gap-2.5 rounded-lg text-[15px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/60 text-foreground/70 hover:bg-accent hover:text-foreground";
 
 function rowState(active: boolean) {
-    return active
-        ? "bg-sidebar-foreground/10 font-medium"
-        : "hover:bg-sidebar-foreground/5";
+    return active && "bg-primary/10 text-primary";
 }
 
 function ItemLink({
@@ -56,7 +54,7 @@ function ItemLink({
             )}
         >
             <Icon
-                className="size-[18px] shrink-0 text-primary"
+                className="size-[18px] shrink-0"
                 strokeWidth={1.75}
                 aria-hidden="true"
             />
@@ -122,7 +120,6 @@ function NavItem({
                                     href={child.href}
                                     aria-current={active ? "page" : undefined}
                                     className={cx(
-                                        // pl-9 lines the text up with the parent's label.
                                         "flex h-7 flex-1 items-center rounded-lg pl-9 text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/60",
                                         active
                                             ? "bg-sidebar-foreground/10 font-medium"
@@ -153,8 +150,10 @@ export function SidebarView({ pathname }: { pathname: string | null }) {
     return (
         <aside
             aria-label="Sidebar"
+            // PageLayout reads this to give pages wider margins while the sidebar is narrow.
+            data-collapsed={collapsed || undefined}
             className={cx(
-                "sticky top-0 flex h-dvh shrink-0 flex-col bg-sidebar text-sidebar-foreground py-3 transition-[width] duration-200 border-neutral-700 border-r-2",
+                "sticky top-0 flex h-dvh shrink-0 flex-col bg-sidebar text-sidebar-foreground py-3 transition-[width] duration-200 border-foreground/10 border-r",
                 collapsed ? "w-14 px-2" : "w-64 px-3",
             )}
         >
@@ -217,7 +216,7 @@ export function SidebarView({ pathname }: { pathname: string | null }) {
 
             <div
                 className={cx(
-                    "mt-2 flex items-center gap-1 border-t border-sidebar-foreground/10 pt-2",
+                    "mt-2 flex items-center gap-1",
                     // Collapsed, the rail is too narrow for two buttons side by side.
                     collapsed ? "flex-col" : "px-1",
                 )}
@@ -231,12 +230,12 @@ export function SidebarView({ pathname }: { pathname: string | null }) {
                             : "Hide sidebar labels"
                     }
                     aria-pressed={collapsed}
-                    className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60"
+                    className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-foreground/70 hover:bg-accent hover:text-foreground outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60"
                 >
                     <PanelLeft className="size-[19px]" strokeWidth={1.75} />
                 </button>
-                <ThemeToggle className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60" />
-                <LogoutButton className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-primary outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60" />
+                <ThemeToggle className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-foreground/70 hover:bg-accent hover:text-foreground outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60" />
+                <LogoutButton className="flex size-8 items-center justify-center rounded-lg cursor-pointer text-foreground/70 hover:bg-accent hover:text-foreground outline-none hover:bg-sidebar-foreground/5 focus-visible:ring-2 focus-visible:ring-primary/60" />
             </div>
         </aside>
     );
